@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="지금의 기분과 상황에 맞는 영화를 찾아주는 영화 추천 서비스">
+    <title>오늘 뭐 볼까? — 영화 추천</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header" id="top">
+        <nav class="nav container" aria-label="주요 메뉴">
+            <a class="brand" href="#hero" aria-label="오늘 뭐 볼까? 홈">오늘 뭐 볼까?</a>
+            <div class="nav-links">
+                <a href="#hero">홈</a>
+                <a href="#quiz">추천받기</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" id="hero" aria-labelledby="hero-title">
+            <div class="hero-glow hero-glow-one" aria-hidden="true"></div>
+            <div class="hero-glow hero-glow-two" aria-hidden="true"></div>
+            <div class="hero-content container">
+                <p class="eyebrow reveal">MOVIE FINDER</p>
+                <h1 id="hero-title" class="hero-title reveal">
+                    오늘,<br><span>뭐 볼까?</span>
+                </h1>
+                <p class="hero-description reveal">
+                    지금의 기분과 상황을 알려주세요.<br>
+                    오늘 볼 영화를 골라드릴게요.
+                </p>
+                <button class="primary-button reveal" id="heroStartButton" type="button">
+                    영화 추천받기 <span aria-hidden="true">→</span>
+                </button>
+            </div>
+            <div class="hero-film-strip" aria-hidden="true">
+                <div class="film-card-mini film-one"></div>
+                <div class="film-card-mini film-two"></div>
+                <div class="film-card-mini film-three"></div>
+                <div class="film-card-mini film-four"></div>
+            </div>
+            <div class="scroll-hint" aria-hidden="true">SCROLL <span>↓</span></div>
+        </section>
+
+        <section class="quiz-section section-padding" id="quiz" aria-labelledby="quiz-title">
+            <div class="container quiz-container">
+                <div class="section-heading">
+                    <div class="progress-row">
+                        <span id="progressText">01 / 03</span>
+                        <div class="progress-bar" aria-hidden="true">
+                            <span id="progressFill"></span>
+                        </div>
+                    </div>
+                    <p class="eyebrow">FIND YOUR MOVIE</p>
+                    <h2 id="quiz-title">지금 어떤 상황인가요?</h2>
+                    <p class="section-description">몇 가지 질문에 답하면 지금 보기 좋은 영화를 찾아드려요.</p>
+                </div>
+
+                <div class="quiz-panel">
+                    <div class="question-step active" data-step="1">
+                        <p class="question-number">01</p>
+                        <h3>지금 어떤 상황인가요?</h3>
+                        <div class="option-grid option-grid-four">
+                            <button class="option-card" type="button" data-question="situation" data-value="meal">
+                                <span class="option-icon" aria-hidden="true">🍚</span>
+                                <span class="option-label">밥 먹으면서</span>
+                            </button>
+                            <button class="option-card" type="button" data-question="situation" data-value="rest">
+                                <span class="option-icon" aria-hidden="true">🛋️</span>
+                                <span class="option-label">편하게 쉬면서</span>
+                            </button>
+                            <button class="option-card" type="button" data-question="situation" data-value="sleep">
+                                <span class="option-icon" aria-hidden="true">🌙</span>
+                                <span class="option-label">자기 전에</span>
+                            </button>
+                            <button class="option-card" type="button" data-question="situation" data-value="cinema">
+                                <span class="option-icon" aria-hidden="true">🎬</span>
+                                <span class="option-label">제대로 영화 보기</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="question-step" data-step="2">
+                        <p class="question-number">02</p>
+                        <h3>오늘 기분은 어때요?</h3>
+                        <div class="option-grid option-grid-five">
+                            <button class="option-card" type="button" data-question="mood" data-value="fun">
+                                <span class="option-icon" aria-hidden="true">😂</span>
+                                <span class="option-label">웃고 싶어</span>
+                            </button>
+                            <button class="option-card" type="button" data-question="mood" data-value="touching">
+                                <span class="option-icon" aria-hidden="true">😭</span>
+                                <span class="option-label">감동받고 싶어</span>
+                            </button>
+                            <button class="option-card" type="button" data-question="mood" data-value="thrilling">
+                                <span class="option-icon" aria-hidden="true">😱</span>
+                                <span class="option-label">긴장감이 필요해</span>
+                            </button>
+                            <button class="option-card" type="button" data-question="mood" data-value="romantic">
+                                <span class="option-icon" aria-hidden="true">💕</span>
+                                <span class="option-label">설레고 싶어</span>
+                            </button>
+                            <button class="option-card" type="button" data-question="mood" data-value="thoughtful">
+                                <span class="option-icon" aria-hidden="true">🧠</span>
+                                <span class="option-label">생각할 거리가 필요해</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="question-step" data-step="3">
+                        <p class="question-number">03</p>
+                        <h3>얼마나 볼 수 있나요?</h3>
+                        <div class="option-grid option-grid-three">
+                            <button class="option-card" type="button" data-question="duration" data-value="short">
+                                <span class="option-icon" aria-hidden="true">⏱️</span>
+                                <span class="option-label">90분 이하</span>
+                            </button>
+                            <button class="option-card" type="button" data-question="duration" data-value="medium">
+                                <span class="option-icon" aria-hidden="true">🕐</span>
+                                <span class="option-label">2시간 이하</span>
+                            </button>
+                            <button class="option-card" type="button" data-question="duration" data-value="long">
+                                <span class="option-icon" aria-hidden="true">🎞️</span>
+                                <span class="option-label">2시간 이상도 괜찮아</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="quiz-actions">
+                        <button class="text-button hidden" id="previousButton" type="button">← 이전</button>
+                        <button class="primary-button disabled" id="nextButton" type="button" disabled>
+                            다음 질문 <span aria-hidden="true">→</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="result-section section-padding" id="result" aria-labelledby="result-title" hidden>
+            <div class="container">
+                <div class="section-heading result-heading">
+                    <p class="eyebrow">YOUR MOVIE TONIGHT</p>
+                    <h2 id="result-title">당신에게 이런 영화를 추천해요.</h2>
+                    <p class="section-description" id="resultSummary"></p>
+                </div>
+
+                <article class="featured-movie" id="featuredMovie"></article>
+
+                <div class="recommendations-heading">
+                    <h3>이 영화들도 잘 맞아요</h3>
+                    <span id="matchCount"></span>
+                </div>
+                <div class="movie-grid" id="movieGrid"></div>
+
+                <div class="result-actions">
+                    <button class="secondary-button" id="restartButton" type="button">← 다시 선택하기</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <span>오늘 뭐 볼까?</span>
+            <span>© 2026 Movie Finder</span>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
